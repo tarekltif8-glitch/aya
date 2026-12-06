@@ -548,14 +548,12 @@ function openQuickView(id) {
   const thumbs = $('qv-thumbs');
   thumbs.innerHTML = '';
   const main = $('qv-main-img');
-  const arrows = [$('qv-prev'), $('qv-next')];
   const counter = $('qv-counter');
   const hasGallery = QV_IMAGES.length > 0;
   main.removeAttribute('src');
   main.alt = hasGallery ? p.name : 'لا توجد صورة متاحة لهذا المنتج';
   thumbs.hidden = !hasGallery || QV_IMAGES.length < 2;
   counter.hidden = QV_IMAGES.length < 2;
-  arrows.forEach(button => { button.hidden = QV_IMAGES.length < 2; });
 
   if (hasGallery) {
     QV_IMAGES.forEach((url, i) => {
