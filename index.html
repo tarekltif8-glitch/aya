@@ -109,6 +109,38 @@ header.scrolled{background:rgba(255,250,241,.95);border-color:rgba(132,98,40,.19
 .brand-footer{position:relative;z-index:2;padding:38px 20px 48px;text-align:center;border-top:1px solid rgba(132,98,40,.18);background:rgba(255,250,241,.7);display:grid;justify-items:center;gap:3px;color:#80602a}.footer-ar{font:700 31px 'Aref Ruqaa','Cairo',serif}.footer-en{font:600 11px 'Cormorant Garamond',serif;letter-spacing:2.3px;color:#987644}.footer-note{font-size:12px;color:#8c7a5c;margin-top:7px}
 @media(max-width:700px){body::before{width:30vw;opacity:.2}.brand-ar{font-size:23px}.brand-en{font-size:8px;letter-spacing:1.7px}.hero{padding:86px 0 60px}.hero-brand-art{width:100%;box-shadow:none}.hero-cta{bottom:10%;font-size:12px;padding:11px 17px}.scroll-cue{bottom:8px;font-size:10px}.card{background:rgba(255,252,246,.97)}}
 @media(prefers-reduced-motion:reduce){body::before{mask-image:none}}
+
+/* معرض صور المنتج المحسّن — مناسب للهاتف ويعرض الصورة كاملة */
+.qv-open{overflow:hidden!important;overscroll-behavior:none}
+#quick-view{padding:18px;overflow-y:auto;overscroll-behavior:contain}
+#quick-view .modal-content{position:relative;width:min(96vw,1080px);max-height:min(90vh,900px);max-height:min(90dvh,900px);align-items:stretch}
+#quick-view .modal-img{width:50%;min-width:0;min-height:0;height:min(78vh,740px);height:min(78dvh,740px);flex:0 0 50%;background:#efe5d5;overflow:hidden}
+#quick-view .modal-main-img{display:block;width:100%;height:100%;min-height:0;max-width:100%;max-height:100%;flex:1 1 auto;object-fit:contain;object-position:center;background:#efe5d5;padding:8px;box-sizing:border-box;image-rendering:auto;user-select:none;-webkit-user-drag:none;touch-action:pan-y}
+#quick-view .modal-details{width:50%;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-self:stretch;box-sizing:border-box}
+#quick-view .modal-thumbs{flex:0 0 76px;height:76px;min-height:76px;align-items:center;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b89b67 #f1e8d9}
+#quick-view .modal-thumbs img{width:54px;height:58px;flex:0 0 54px;object-fit:contain;background:#fffaf1;padding:2px;box-sizing:border-box}
+.gallery-arrow{position:absolute;z-index:8;top:calc((100% - 76px)/2);transform:translateY(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,241,.86);border:1px solid rgba(132,98,40,.28);color:#76571e;font:500 30px/1 'Cairo',sans-serif;box-shadow:0 5px 18px rgba(70,50,23,.12);backdrop-filter:blur(8px);cursor:pointer;transition:transform .2s,background .2s}.gallery-arrow:hover{transform:translateY(-50%) scale(1.07);background:#fffaf1}.gallery-prev{left:12px}.gallery-next{right:12px}.gallery-counter{position:absolute;z-index:8;top:12px;right:12px;padding:5px 10px;border-radius:99px;background:rgba(66,49,26,.64);color:#fffaf0;font:600 12px 'Cairo',sans-serif;backdrop-filter:blur(8px)}
+#quick-view .modal-details h2{font-size:clamp(22px,2.4vw,30px);line-height:1.45;margin:0 0 7px}#quick-view .modal-details .price{font-size:clamp(20px,2.2vw,25px);line-height:1.5;margin:0 0 12px;color:#87642b}#quick-view #qv-desc{font-size:15px;line-height:1.8;margin:0 0 17px!important;color:#776649!important}#quick-view .size-label{font-size:14px;margin-bottom:9px}#quick-view .sizes{gap:9px;margin-bottom:18px}#quick-view .size-btn{color:#695333}#quick-view #qv-add-btn{margin-top:auto;position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 15px rgba(255,250,241,.58)}
+@media(max-width:700px){
+  #quick-view{padding:calc(7px + env(safe-area-inset-top)) 8px calc(7px + env(safe-area-inset-bottom));align-items:center}
+  #quick-view .modal-content{width:min(100%,640px);max-height:calc(100vh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:20px;flex-direction:column;overflow:hidden}
+  #quick-view .modal-img{width:100%;height:min(52vh,470px);height:min(52dvh,470px);min-height:0;flex:0 0 auto}
+  #quick-view .modal-main-img{padding:7px}
+  #quick-view .modal-details{width:100%;flex:1 1 auto;min-height:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;text-align:right}
+  #quick-view .modal-thumbs{flex-basis:66px;height:66px;min-height:66px;padding:7px 10px;gap:7px}
+  #quick-view .modal-thumbs img{width:48px;height:50px;flex-basis:48px}
+  .gallery-arrow{top:calc((100% - 66px)/2);width:37px;height:37px;font-size:27px}.gallery-prev{left:9px}.gallery-next{right:9px}.gallery-counter{top:10px;right:10px;font-size:11px}
+  #quick-view .modal-details h2{font-size:22px;margin-bottom:4px}#quick-view .modal-details .price{font-size:21px;margin-bottom:8px}#quick-view #qv-desc{font-size:13px;line-height:1.65;margin-bottom:12px!important}#quick-view .size-label{font-size:13px;margin-bottom:7px}#quick-view .sizes{gap:8px;margin-bottom:12px}#quick-view .size-btn{width:42px;height:42px}#quick-view #qv-add-btn{padding:13px;margin-top:8px;font-size:15px}
+}
+@media(max-width:700px) and (max-height:740px){#quick-view .modal-img{height:42vh;height:42dvh}#quick-view .modal-details{padding-top:10px}#quick-view #qv-desc{margin-bottom:8px!important}#quick-view .sizes{margin-bottom:8px}}
+@media(max-width:370px){#quick-view .modal-img{height:46vh;height:46dvh}#quick-view .modal-details{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.gallery-arrow{transition:none}}
+
+
+#quick-view [hidden]{display:none!important}
+/* إظهار كامل صورة كل منتج في البطاقات أيضاً، بدون قص أو تكبير يطمس التفاصيل */
+.card-img-wrap{background:#f0e7d9!important}.card-img-wrap::after{display:none!important}.card-img-wrap img{object-fit:contain!important;background:#f0e7d9;transform:none!important;filter:none!important}
+
 </style>
 </head>
 <body>
@@ -171,9 +203,12 @@ header.scrolled{background:rgba(255,250,241,.95);border-color:rgba(132,98,40,.19
 <div class="modal-overlay" id="quick-view">
   <div class="modal-content">
     <button class="close-btn" id="close-qv">×</button>
-    <div class="modal-img">
-      <img id="qv-main-img" class="modal-main-img" src="" alt="">
-      <div class="modal-thumbs" id="qv-thumbs"></div>
+    <div class="modal-img" id="qv-gallery" aria-label="معرض صور المنتج">
+      <img id="qv-main-img" class="modal-main-img" src="" alt="" draggable="false">
+      <button type="button" class="gallery-arrow gallery-prev" id="qv-prev" aria-label="الصورة السابقة" hidden>‹</button>
+      <button type="button" class="gallery-arrow gallery-next" id="qv-next" aria-label="الصورة التالية" hidden>›</button>
+      <span class="gallery-counter" id="qv-counter" aria-live="polite" hidden></span>
+      <div class="modal-thumbs" id="qv-thumbs" aria-label="صور المنتج المصغرة"></div>
     </div>
     <div class="modal-details">
       <h2 class="wide" id="qv-name"></h2>
@@ -242,6 +277,10 @@ let FILTERED_PRODUCTS = [];
 let CART = [];
 let CURRENT_QV_PRODUCT = null;
 let SELECTED_SIZE = null;
+let QV_IMAGES = [];
+let QV_INDEX = 0;
+let QV_AUTOPLAY_TIMER = null;
+let QV_SWIPE_START = null;
 let CURRENT_CATEGORY = 'الكل';
 
 const $ = id => document.getElementById(id);
@@ -410,25 +449,83 @@ function renderProductCards(products, grid) {
   });
 }
 
+function updateQVImage(index) {
+  if (!QV_IMAGES.length) return;
+  QV_INDEX = (index + QV_IMAGES.length) % QV_IMAGES.length;
+  const main = $('qv-main-img');
+  main.src = QV_IMAGES[QV_INDEX];
+  main.alt = `${CURRENT_QV_PRODUCT?.name || 'المنتج'} — الصورة ${QV_INDEX + 1}`;
+  const thumbs = $('qv-thumbs');
+  [...thumbs.children].forEach((thumb, i) => thumb.classList.toggle('active', i === QV_INDEX));
+  const active = thumbs.children[QV_INDEX];
+  if (active) {
+    const target = active.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth - active.clientWidth) / 2;
+    thumbs.scrollTo({left: Math.max(0, target), behavior: 'smooth'});
+  }
+  $('qv-counter').textContent = `${QV_INDEX + 1} / ${QV_IMAGES.length}`;
+}
+
+function startQVAutoplay() {
+  clearInterval(QV_AUTOPLAY_TIMER);
+  QV_AUTOPLAY_TIMER = null;
+  if (QV_IMAGES.length > 1) {
+    QV_AUTOPLAY_TIMER = setInterval(() => {
+      if ($('quick-view').classList.contains('open') && document.visibilityState === 'visible') updateQVImage(QV_INDEX + 1);
+    }, 2000);
+  }
+}
+
+function closeQuickView() {
+  clearInterval(QV_AUTOPLAY_TIMER);
+  QV_AUTOPLAY_TIMER = null;
+  QV_SWIPE_START = null;
+  $('quick-view').classList.remove('open');
+  document.body.classList.remove('qv-open');
+}
+
 function openQuickView(id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) return;
   CURRENT_QV_PRODUCT = p;
   SELECTED_SIZE = null;
+  QV_IMAGES = (Array.isArray(p.allImages) ? p.allImages : []).filter(url => typeof url === 'string' && url.trim());
+  QV_INDEX = 0;
 
   $('qv-name').textContent = p.name;
   $('qv-price').textContent = money(p.price);
   $('qv-desc').textContent = p.desc || 'قطعة مميزة من مجموعتنا الجديدة. صُممت لتبرز جمالك وتضيف لمسة من الفخامة لإطلالتك.';
 
-  const imgs = p.allImages.length ? p.allImages : [''];
-  $('qv-main-img').src = imgs[0];
-  $('qv-thumbs').innerHTML = imgs.map((url, i) => `<img src="${url}" class="${i===0?'active':''}" onclick="document.getElementById('qv-main-img').src='${url}'; document.querySelectorAll('.modal-thumbs img').forEach(el=>el.classList.remove('active')); this.classList.add('active');">`).join('');
+  const thumbs = $('qv-thumbs');
+  thumbs.innerHTML = '';
+  const main = $('qv-main-img');
+  const arrows = [$('qv-prev'), $('qv-next')];
+  const counter = $('qv-counter');
+  const hasGallery = QV_IMAGES.length > 0;
+  main.removeAttribute('src');
+  main.alt = hasGallery ? p.name : 'لا توجد صورة متاحة لهذا المنتج';
+  thumbs.hidden = !hasGallery || QV_IMAGES.length < 2;
+  counter.hidden = QV_IMAGES.length < 2;
+  arrows.forEach(button => { button.hidden = QV_IMAGES.length < 2; });
 
-  $('qv-sizes').innerHTML = SIZES.map(s => {
-    const stock = p.stock?.[s] || 0;
-    return `<button class="size-btn wide" data-size="${s}" ${stock < 1 ? 'disabled' : ''}>${s}</button>`;
+  if (hasGallery) {
+    QV_IMAGES.forEach((url, i) => {
+      const thumb = document.createElement('img');
+      thumb.src = url;
+      thumb.alt = `صورة ${i + 1} من ${p.name}`;
+      thumb.className = i === 0 ? 'active' : '';
+      thumb.draggable = false;
+      thumb.addEventListener('click', () => updateQVImage(i));
+      thumbs.appendChild(thumb);
+    });
+    updateQVImage(0);
+  } else {
+    counter.textContent = 'لا توجد صور';
+  }
+
+  $('qv-sizes').innerHTML = SIZES.map(size => {
+    const stock = p.stock?.[size] || 0;
+    return `<button class="size-btn wide" data-size="${size}" ${stock < 1 ? 'disabled' : ''}>${size}</button>`;
   }).join('');
-  
   $('qv-sizes').querySelectorAll('.size-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       $('qv-sizes').querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
@@ -441,10 +538,32 @@ function openQuickView(id) {
   $('qv-add-btn').disabled = true;
   $('qv-add-btn').textContent = 'أضيفي إلى السلة';
   $('quick-view').classList.add('open');
+  document.body.classList.add('qv-open');
+  startQVAutoplay();
 }
 
-$('close-qv').onclick = () => $('quick-view').classList.remove('open');
-$('quick-view').onclick = (e) => { if(e.target === $('quick-view')) $('quick-view').classList.remove('open'); };
+$('qv-prev').addEventListener('click', () => updateQVImage(QV_INDEX - 1));
+$('qv-next').addEventListener('click', () => updateQVImage(QV_INDEX + 1));
+$('close-qv').onclick = closeQuickView;
+$('quick-view').onclick = event => { if (event.target === $('quick-view')) closeQuickView(); };
+$('qv-gallery').addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'touch' || event.target.closest('.modal-thumbs, .gallery-arrow')) return;
+  QV_SWIPE_START = {x:event.clientX, y:event.clientY};
+});
+$('qv-gallery').addEventListener('pointerup', event => {
+  if (!QV_SWIPE_START || event.pointerType !== 'touch') return;
+  const dx = event.clientX - QV_SWIPE_START.x;
+  const dy = event.clientY - QV_SWIPE_START.y;
+  QV_SWIPE_START = null;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) updateQVImage(QV_INDEX + (dx < 0 ? 1 : -1));
+});
+$('qv-gallery').addEventListener('pointercancel', () => { QV_SWIPE_START = null; });
+document.addEventListener('keydown', event => {
+  if (!$('quick-view').classList.contains('open')) return;
+  if (event.key === 'Escape') closeQuickView();
+  if (event.key === 'ArrowLeft') updateQVImage(QV_INDEX + 1);
+  if (event.key === 'ArrowRight') updateQVImage(QV_INDEX - 1);
+});
 
 $('qv-add-btn').onclick = () => {
   if (!CURRENT_QV_PRODUCT || !SELECTED_SIZE) return;
